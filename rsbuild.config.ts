@@ -10,9 +10,9 @@ export default defineConfig({
   moduleFederation: {
     options: {
       name: "host",
-      remotes: {
-        'auth': 'auth@http://localhost:3001/remoteEntry.js'
-      },
+      // remotes: {
+      //   'auth': 'auth@http://localhost:3001/remoteEntry.js'
+      // },
       shared: {
         ...dependencies,
         react: {

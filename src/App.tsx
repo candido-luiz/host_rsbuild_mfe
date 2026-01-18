@@ -2,7 +2,8 @@ import React, { Suspense, lazy } from 'react';
 import { 
   createBrowserRouter, 
   RouterProvider, 
-  Outlet 
+  Outlet, 
+  useNavigate
 } from 'react-router';
 
 // Importação dinâmica do Micro-Frontend
@@ -10,16 +11,22 @@ import {
 const AuthRemoteApp = lazy(() => import('./remote-apps/AuthRemoteApp'));
 
 // Layout Principal do Host
-const MainLayout = () => (
+const MainLayout = () => {
+  const navigate = useNavigate()
+  const loginAction = () => {
+    navigate('/auth')
+  }
+  return (
   <div className="host-container">
     <nav>
-      {/* Seus links de navegação aqui */}
+      <button onClick={loginAction}>Login</button>
     </nav>
     <main>
       <Outlet /> {/* Onde as rotas serão renderizadas */}
     </main>
   </div>
-);
+)
+};
 
 const router = createBrowserRouter([
   {
